@@ -10,6 +10,18 @@ materials used by the scPLAD manuscript. Large datasets and selected manuscript
 checkpoints are distributed separately through the
 [scPLAD Hugging Face release](https://huggingface.co/zhangzhigang/scPLAD).
 
+## Model overview
+
+<p align="center">
+  <a href="docs/assets/scplad-graphical-abstract.pdf">
+    <img src="docs/assets/scplad-graphical-abstract.png" width="100%" alt="Graphical overview of the scPLAD architecture, mean correction, and multilevel evaluation">
+  </a>
+</p>
+
+scPLAD combines prior-informed mean-response prediction with diffusion-based
+single-cell population generation, then evaluates both average responses and
+population-level structure. Select the figure to open the full-resolution PDF.
+
 ## [Interactive demo](https://scplad.net/workbench/index.html)
 
 <p align="center">
