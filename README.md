@@ -132,7 +132,11 @@ After downloading, set configuration paths to the corresponding files under
 `external/scPLAD-assets/`. No access to the authors' compute environment is
 required.
 
-The current K562 prediction protocol applies a separately trained
+For the **3,352-gene transfer task**, use the [standalone PyTorch ensemble](checkpoints/cross_cell_line/mean_predictor_go_reactome_ensemble.pt)
+and [inference and verification instructions](docs/TRANSFER_MEAN.md).
+This is the Response Lab inference export, not a training checkpoint.
+
+The current within-K562 prediction protocol applies a separately trained
 GO+Reactome condition-mean predictor to the generated populations with a fixed
 mixing coefficient of `0.75`. The released bundle contains all three model
 states, feature and gene orders, control mean, and normalization statistics.
@@ -198,7 +202,8 @@ and exports a vector summary. Training must be enabled explicitly with
 
 The K562 template applies mean correction before evaluation. Supply a bundle
 trained on the matching training split; never reuse the paper bundle on a
-different split. Cross-cell-line custom inference is diffusion-only.
+different split. The cross-cell-line custom runner produces raw diffusion
+outputs; [transfer correction](docs/TRANSFER_MEAN.md) is a separate step.
 The compact tables alone cannot regenerate all current panels or train models.
 
 ## Start here

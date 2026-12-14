@@ -36,6 +36,6 @@ and writing generated.h5ad. Omitting the flag gives raw diffusion. Do not
 apply the standalone shift again. Three mean predictors in one bundle do
 not replace independent diffusion runs.
 
-The 3,352-gene transfer predictor is not packaged here. Do not apply the
+The [3,352-gene transfer predictor](TRANSFER_MEAN.md) is available separately. Do not apply the
 K562 bundle to transfer data. The control-draw tables support summary
 checks, not full regeneration of all four models. See [release scope](CODE_RELEASE_UPDATE_20261030.md).

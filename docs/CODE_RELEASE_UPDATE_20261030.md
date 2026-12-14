@@ -27,7 +27,8 @@ maximum absolute difference of `4.7683716e-7`.
   modules; only the portable summary verifier is included.
 - New figure assembly entry points whose compact source tables are not part of
   this update.
-- Cross-cell-line mean-predictor packaging; the released bundle is K562-only.
+- At that release only the within-K562 bundle was available. The subsequent
+  [transfer inference export](TRANSFER_MEAN.md) is now available separately.
 
 These exclusions prevent path-bound or incomplete scripts from being presented
 as independent reproduction entry points.

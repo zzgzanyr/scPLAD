@@ -4,6 +4,9 @@ This note documents the two post-October additions that are required to match
 the current scPLAD evaluation protocol. See [MANUSCRIPT.md](MANUSCRIPT.md)
 for released CSVs and the distinction between raw and corrected outputs.
 
+For transfer to K562 from other contexts, use the [3,352-gene transfer
+ensemble](TRANSFER_MEAN.md), not the 5,000-gene predictor below.
+
 ## K562 condition-mean predictor
 
 The released bundle is:
