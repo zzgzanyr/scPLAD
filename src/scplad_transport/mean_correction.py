@@ -126,10 +126,11 @@ def feature_rows_for_conditions(
 
     if "condition" not in feature_table.columns:
         raise ValueError("Feature table must contain a 'condition' column")
-    if feature_table["condition"].duplicated().any():
+    names = feature_table["condition"].astype(str).str.removesuffix("+ctrl")
+    if names.duplicated().any():
         raise ValueError("Feature table contains duplicate condition identifiers")
     keys = [str(condition).removesuffix("+ctrl") for condition in conditions]
-    indexed = feature_table.set_index("condition")
+    indexed = feature_table.set_index(names)
     missing = sorted(set(keys) - set(indexed.index.astype(str)))
     if missing:
         raise ValueError(f"Feature table is missing conditions: {missing[:10]}")

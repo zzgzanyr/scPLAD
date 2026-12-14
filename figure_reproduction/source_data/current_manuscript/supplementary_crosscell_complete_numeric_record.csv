@@ -1,10 +1,10 @@
 block,group,model,conditions,metric,estimate,sd
-overall,all,scPLAD,1086,mean_pcc,0.9926,
-overall,all,scPLAD,1086,mean_spearman,0.9628,
-overall,all,scPLAD,1086,delta_pcc,0.4687,
-overall,all,scPLAD,1086,delta_spearman,0.3394,
-overall,all,scPLAD,1086,top100_de_overlap,0.3825,
-overall,all,scPLAD,1086,auprc,0.3478,
+overall,all,scPLAD,1086,mean_pcc,0.9926,0.0002
+overall,all,scPLAD,1086,mean_spearman,0.9628,0.0006
+overall,all,scPLAD,1086,delta_pcc,0.4687,0.0031
+overall,all,scPLAD,1086,delta_spearman,0.3394,0.0011
+overall,all,scPLAD,1086,top100_de_overlap,0.3825,0.0026
+overall,all,scPLAD,1086,auprc,0.3478,0.0029
 overall,all,TxPert,1086,mean_pcc,0.99,
 overall,all,TxPert,1086,mean_spearman,0.95,
 overall,all,TxPert,1086,delta_pcc,0.4915,
@@ -17,12 +17,12 @@ overall,all,STATE + mean fallback,1086,delta_pcc,0.32,
 overall,all,STATE + mean fallback,1086,delta_spearman,0.2053,
 overall,all,STATE + mean fallback,1086,top100_de_overlap,0.3193,
 overall,all,STATE + mean fallback,1086,auprc,0.2633,
-overall,all,PIE,1086,mean_pcc,0.9852,
-overall,all,PIE,1086,mean_spearman,0.9479,
-overall,all,PIE,1086,delta_pcc,0.4399,
-overall,all,PIE,1086,delta_spearman,0.2513,
-overall,all,PIE,1086,top100_de_overlap,0.3678,
-overall,all,PIE,1086,auprc,0.3587,
+overall,all,PIE,1086,mean_pcc,0.9852,0.0008
+overall,all,PIE,1086,mean_spearman,0.9479,0.0037
+overall,all,PIE,1086,delta_pcc,0.4399,0.0099
+overall,all,PIE,1086,delta_spearman,0.2513,0.0061
+overall,all,PIE,1086,top100_de_overlap,0.3678,0.0038
+overall,all,PIE,1086,auprc,0.3587,0.0064
 interval,all,scPLAD,1086,iou_all,0.7842,
 interval,all,scPLAD,1086,iou100,0.7045,
 interval,all,scPLAD,1086,width_ratio100,1.03,

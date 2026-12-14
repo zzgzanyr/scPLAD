@@ -3,18 +3,29 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import torch
 
 from scplad_transport.mean_correction import (
     BUNDLE_FORMAT,
     MeanResponsePredictor,
     apply_mean_correction,
+    feature_rows_for_conditions,
     load_mean_predictor_bundle,
     predict_condition_means,
 )
 
 
 class MeanCorrectionTests(unittest.TestCase):
+    def test_condition_suffix_and_ambiguous_rows(self):
+        table = pd.DataFrame({"condition": ["A+ctrl", "B"], "go": [1, 2]})
+        bundle = {"feature_columns": ["go"]}
+        rows = feature_rows_for_conditions(bundle, table, ["B+ctrl", "A"])
+        np.testing.assert_array_equal(rows, [[2], [1]])
+        table.loc[1, "condition"] = "A"
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            feature_rows_for_conditions(bundle, table, ["A"])
+
     def test_population_shift_preserves_centered_cells(self):
         generated = np.arange(24, dtype=np.float32).reshape(2, 3, 4)
         target = np.asarray([[2, 4, 6, 8], [1, 3, 5, 7]], dtype=np.float32)

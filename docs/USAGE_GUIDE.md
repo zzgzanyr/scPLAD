@@ -1,5 +1,8 @@
 # scPLAD usage guide
 
+Route A and the registry below refer to the July five-figure archive.
+For current data, model requirements and limitations see [MANUSCRIPT.md](MANUSCRIPT.md).
+
 This guide describes the two supported workflows:
 
 1. Reproduce the manuscript panels from provided compact results without a GPU.

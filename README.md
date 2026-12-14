@@ -64,7 +64,18 @@ This runs the metric unit tests, validates the figure/table registry, and
 checks the compact archived assets. It does not download large data or train a
 model.
 
-### 3. Reproduce every manuscript panel without a GPU
+### 3. Check the current six-figure manuscript without a GPU
+
+See the [figure and seed guide](docs/MANUSCRIPT.md) for the scope of the
+release. Verify all 14 CSV hashes and recompute four Fig. 4a scPLAD estimates:
+
+```bash
+python3 bin/check_manuscript.py
+```
+
+### Historical five-figure rendering workflow
+
+This command is for the July archive, not the current six figures.
 
 ```bash
 cd figure_reproduction
@@ -134,22 +145,21 @@ definition.
 - Large AnnData files and manuscript checkpoints are hosted on Hugging Face
   rather than duplicated in this Git repository.
 - Public biological-prior tables required by training are copied under `data/priors/`.
-- Current lightweight metrics and tables are copied under `results/`.
-- Generated-cell matrices are optional outputs and are not required to
-  reproduce the paper figures from the provided compact source data.
+- Use `figure_reproduction/source_data/current_manuscript/` for current tables.
+  Earlier results under `results/` may use different protocols.
 - `scripts/` contains portable copies of the curated data-preparation,
   training, inference, evaluation, and ablation entry points.
 - `checkpoints/k562_only/` contains the compact self-contained mean-response
   ensemble used by the current K562 correction protocol.
 - `src/scplad_transport/` contains the shared model implementation imported by
   the training and inference entry points.
-- `figure_reproduction/` contains the canonical Figures 1-5, compact source
+- `figure_reproduction/` contains the historical Figures 1-5, compact source
   data, panel-level provenance registry, plotting scripts, and one executed
   Jupyter notebook per main figure.
 
 ## Two reproduction routes
 
-### Reproduce the paper from provided results
+### Render the historical panels from provided results
 
 This route does not train a model or require a GPU:
 
@@ -186,9 +196,10 @@ single-cell predictions, evaluates mean response, DE recovery, ERC and CSA,
 and exports a vector summary. Training must be enabled explicitly with
 `--allow-training`.
 
-The distributed compact tables under `figure_reproduction/source_data/` are
-sufficient for paper-figure reproduction but are not substitutes for
-single-cell training matrices.
+The K562 template applies mean correction before evaluation. Supply a bundle
+trained on the matching training split; never reuse the paper bundle on a
+different split. Cross-cell-line custom inference is diffusion-only.
+The compact tables alone cannot regenerate all current panels or train models.
 
 ## Start here
 
@@ -215,7 +226,7 @@ single-cell training matrices.
 - `manifest/experiments.tsv`: machine-readable experiment registry.
 - `manifest/checksums.sha256`: checksums for available copied core data and checkpoints (not a promise that omitted files are present).
 - `figure_reproduction/manifests/PANEL_REPRODUCIBILITY.tsv`: links every
-  manuscript panel to experiment IDs, data, training/evaluation entry points,
+  historical panel to experiment IDs, data, training/evaluation entry points,
   plotting code, and canonical assets.
 - `bin/verify_archive.sh`: use `--mode lightweight` for a code-only checkout
   and `--mode full` after downloading AnnData files and checkpoints. The

@@ -156,11 +156,25 @@ class EntryPointTests(unittest.TestCase):
     def test_release_inference_entry_points_match(self):
         k562 = ROOT / "scripts/inference/k562_only/generate_and_evaluate.py"
         cross = ROOT / "scripts/inference/cross_cell_line/generate_and_evaluate.py"
-        self.assertEqual(k562.read_text(), cross.read_text())
+        def shared_functions(path):
+            return {node.name: ast.dump(node) for node in ast.parse(path.read_text()).body
+                    if isinstance(node, ast.FunctionDef) and node.name != "main"}
+
+        self.assertEqual(shared_functions(k562), shared_functions(cross))
+        configs = ROOT / "figure_reproduction/reproducibility/configs"
+        for script, template, corrected in [
+            (k562, "custom_data.template.json", True),
+            (cross, "custom_cross_cell_line.template.json", False),
+        ]:
+            config = json.loads((configs / template).read_text())
+            self.assertEqual("--mean-bundle" in script.read_text(), corrected)
+            self.assertEqual("--mean-bundle" in json.dumps(config), corrected)
+            self.assertEqual("mean_bundle" in config["required_inputs"], corrected)
         source = k562.read_text()
         for option in ["--config", "--gene_feature_csv", "--control_anchor_latents",
                        "--displacement_scaler", "--eval_h5ad", "--control_context_h5ad"]:
             self.assertIn(option, source)
+            self.assertIn(option, cross.read_text())
 
     def test_training_boundaries(self):
         sources = [ROOT / f"scripts/training/{task}/train_drdd_lite.py"

@@ -1,4 +1,7 @@
-# scPLAD final figure archive (2026-07-27)
+# scPLAD historical figure archive (2026-07-27)
+
+The instructions below refer to the five-figure version only. For the current
+six-figure version see [the manuscript guide](../docs/MANUSCRIPT.md).
 
 This directory is the canonical figure archive used by
 `main_drdd_lite_framework_20260629.tex`.

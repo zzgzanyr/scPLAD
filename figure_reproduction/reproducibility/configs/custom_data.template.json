@@ -9,7 +9,8 @@
     "train_h5ad",
     "test_h5ad",
     "control_context_h5ad",
-    "gene_feature_csv"
+    "gene_feature_csv",
+    "mean_bundle"
   ],
   "paths": {
     "project_root": "/ABSOLUTE/PATH/TO/scPLAD_engineered_archive",
@@ -18,6 +19,7 @@
     "test_h5ad": "/ABSOLUTE/PATH/TO/test.h5ad",
     "control_context_h5ad": "/ABSOLUTE/PATH/TO/control_context.h5ad",
     "gene_feature_csv": "/ABSOLUTE/PATH/TO/gene_condition_features.csv",
+    "mean_bundle": "/ABSOLUTE/PATH/TO/matched_mean_predictor.pt",
     "run_root": "../runs/my_scplad_run",
     "source_data_root": "../runs/my_scplad_run/figure_source_data",
     "reproduced_root": "../runs/my_scplad_run/figures"
@@ -140,6 +142,10 @@
         "argv": [
           "{python}",
           "{project_root}/scripts/inference/{task}/generate_and_evaluate.py",
+          "--gene_feature_csv",
+          "{gene_feature_csv}",
+          "--mean-bundle",
+          "{mean_bundle}",
                     "--checkpoint",
                     "{run_root}/checkpoints/scplad/model_ema_step_100000.pt",
           "--autoencoder_dir",

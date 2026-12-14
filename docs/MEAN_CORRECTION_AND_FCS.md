@@ -1,8 +1,8 @@
 # Mean-response correction and Fidelity-Coverage Score
 
 This note documents the two post-October additions that are required to match
-the current scPLAD evaluation protocol. It describes code and model inputs; no
-manuscript result CSV files are included in this release.
+the current scPLAD evaluation protocol. See [MANUSCRIPT.md](MANUSCRIPT.md)
+for released CSVs and the distinction between raw and corrected outputs.
 
 ## K562 condition-mean predictor
 

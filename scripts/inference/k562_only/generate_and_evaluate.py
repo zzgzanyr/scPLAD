@@ -14,6 +14,10 @@ from torch import nn
 from scipy import sparse
 from scipy.stats import pearsonr, spearmanr
 
+from scplad_transport.mean_correction import (
+    apply_mean_correction, feature_rows_for_conditions,
+    load_mean_predictor_bundle, predict_condition_means,
+)
 from scplad_transport.models import (
     BilinearOnceConditionDisplacementDenoiser,
     ControlAnchoredDisplacementDenoiser,
@@ -468,6 +472,7 @@ def main():
         help="Optional diagnostic clamp on the sampled model-space displacement L2 norm.",
     )
     parser.add_argument("--save_generated_h5ad", action="store_true")
+    parser.add_argument("--mean-bundle", type=Path, help="Matched K562 predictor; omit for raw diffusion")
     parser.add_argument("--seed", type=int, default=20260601)
     args = parser.parse_args()
 
@@ -589,6 +594,17 @@ def main():
         group_keys = group_keys[: args.max_groups]
 
     rows = []
+    targets = None
+    if args.mean_bundle:
+        bundle = load_mean_predictor_bundle(args.mean_bundle, "cpu")
+        if list(eval_adata.var_names) != list(bundle["genes"]):
+            raise ValueError("K562 mean bundle and evaluation gene orders differ")
+        features = feature_rows_for_conditions(
+            bundle, pd.read_csv(feature_path), [condition for _, condition in group_keys]
+        )
+        targets = predict_condition_means(bundle, features, "cpu")
+        if not np.isfinite(targets).all():
+            raise ValueError("Nonfinite predicted condition means")
     generated_parts = []
     generated_obs = []
     for group_idx, (context, condition) in enumerate(group_keys):
@@ -623,6 +639,8 @@ def main():
             device=device,
             seed=args.seed + group_idx * 100000,
         )
+        if targets is not None:
+            pred = apply_mean_correction(pred, targets[group_idx], mixing=0.75)
         true_group = x_true[true_indices]
         true_mean = true_group.mean(axis=0)
         pred_mean = pred.mean(axis=0)
@@ -654,6 +672,8 @@ def main():
     results = pd.DataFrame(rows)
     results.to_csv(output_dir / "per_condition_metrics.csv", index=False)
     summary = {
+        "mean_bundle": str(args.mean_bundle) if args.mean_bundle else None,
+        "mean_correction": 0.75 if targets is not None else 0.0,
         "checkpoint": str(Path(args.checkpoint).resolve()),
         "autoencoder_dir": str(autoencoder_dir),
         "eval_h5ad": str(eval_h5ad),
@@ -696,6 +716,7 @@ def main():
             obs=pd.DataFrame(generated_obs),
             var=eval_adata.var.copy(),
         )
+        generated_adata.uns["mean_correction"] = summary["mean_correction"]
         generated_adata.write_h5ad(output_dir / "generated.h5ad")
     print(json.dumps({"event": "done", **summary}), flush=True)
 
